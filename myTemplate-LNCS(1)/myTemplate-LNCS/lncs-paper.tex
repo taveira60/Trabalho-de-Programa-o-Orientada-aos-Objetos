@@ -1,0 +1,192 @@
+\documentclass{llncs}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+
+% % Comentar para not MAC Users
+% \usepackage[applemac]{inputenc}
+
+\usepackage{a4}
+%\usepackage[margin=3cm,nohead]{geometry}
+\usepackage{epstopdf}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage{amsmath}
+\usepackage{subcaption}
+%\renewcommand{\baselinestretch}{1.5}
+
+\begin{document}
+\mainmatter
+\title{SpotifUM}
+
+\titlerunning{Paper Title}
+
+\author{João Taveira \and Dinis Peixoto \and Rodrigo Silva }
+
+\authorrunning{Autor1 \and Autor2 \and Autor3}
+
+\institute{
+University of Minho, Department of  Informatics, 4710-057 Braga, Portugal\\
+e-mail: \{a108559, a108566, a108661\}@alunos.\_uminho.pt
+}
+
+\date{}
+\bibliographystyle{splncs}
+
+\maketitle
+\begin{abstract}
+    No presente Relatorio, vai ser abordado o nosso trabalho pratico da unidade curricular de Programação Orientada a Objetos.
+\end{abstract}
+
+\section{Introdução}
+Neste Relatório temos como objetivo, relatar a nossa evolução assim como as nossas dificuldades, na criação e no aprimoramento do nosso trabalho.
+Temos também a intenção de dizer o que não correu tão bem de maneira a poder evoluir e aprimorar as nossas capacidades em torno da matéria. 
+
+
+\section{Criadores}
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.8]{image.png}
+        \caption{Dinis Peixoto}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.2]{image copy.png}
+        \caption{João Taveira}
+    \end{subfigure}
+    \begin{subfigure}{0.3\textwidth}
+        \centering
+        \includegraphics[scale=0.4]{0.jpeg}
+        \caption{Rodrigo Silva}
+    \end{subfigure}
+    \caption{Criadores do projeto SpotifUM}
+    \label{fig:criadores}
+\end{figure}
+
+
+
+
+
+
+
+
+\section{Classes}
+\subsection{Música}
+A classe Music implementa a interface Serializable e representa a entidade central para armazenar e manipular informações sobre composições musicais no sistema SpotifUM. Esta classe encapsula os atributos essenciais de uma música, incluindo nome, intérprete, editora, letra, acordes, género, duração em segundos e contador de reproduções.
+
+O método play() constitui uma funcionalidade crucial que simula a reprodução da música, apresentando informações relevantes como título e intérprete, além de mostrar a letra completa da música linha a linha. Este método utiliza objetos da classe Instant do Java para cronometrar a duração da reprodução, incrementando o contador de execuções no final do processo.
+
+A classe implementa um sistema de controlo para músicas explícitas através do atributo isExplicit, que permite identificar conteúdo potencialmente sensível. Para garantir a integridade dos dados, a classe disponibiliza métodos getter e setter apropriados para todos os seus atributos, mantendo o encapsulamento e seguindo as boas práticas da programação orientada a objetos.
+
+Para suportar a clonagem profunda de objetos, a classe sobrescreve o método clone(), criando cópias independentes de todos os atributos, incluindo as coleções de letra e acordes. Adicionalmente, implementa os métodos equals() e toString() para permitir comparações adequadas entre instâncias e uma representação textual formatada, respetivamente.
+\subsection{Música Multimédia}
+A classe MusicaMultimedia estende a classe Music e incorpora elementos multimédia através da adição do atributo url, permitindo a associação de recursos externos, como vídeos ou conteúdo interativo, às músicas do sistema SpotifUM. Esta extensão mantém todas as funcionalidades da classe base, acrescentando capacidades específicas para conteúdos multimédia.
+
+Os construtores desta classe estão desenhados para garantir a inicialização adequada tanto dos atributos herdados como do novo atributo url, sendo compatíveis com a estrutura da classe Music. A implementação dos métodos clone(), equals() e toString() assegura um comportamento coerente no contexto do sistema, permitindo a comparação, cópia e representação textual devida dos objetos.
+\subsection{Álbum}
+A classe Album implementa a interface Serializable e representa uma coleção coesa de músicas no sistema SpotifUM, encapsulando não só o agrupamento lógico de faixas musicais, mas também os metadados associados a esta obra. A classe inclui atributos essenciais como título, artista, ano de lançamento, género e uma coleção ordenada de músicas que compõem o álbum.
+
+Para garantir a integridade estrutural, a classe implementa métodos especializados para a gestão das músicas, incluindo addMusic() e removeMusic(), que permitem a manipulação controlada da coleção de faixas. O método getTotalDuration() calcula dinamicamente a duração total do álbum, somando as durações individuais de cada música, fornecendo uma informação contextual relevante para o utilizador.
+
+A representação textual do álbum é disponibilizada pelo método toString(), que formata de modo legível as informações principais do álbum, incluindo título, artista e a listagem completa das faixas com as respetivas durações. Para facilitar operações de persistência e clonagem, a classe sobrescreve o método clone(), implementando uma clonagem profunda que cria cópias independentes de todos os atributos.
+\subsection{Playlist}
+A classe Playlist implementa a interface Serializable e representa uma coleção personalizada de músicas no sistema SpotifUM, permitindo ao utilizador agrupar faixas de diferentes origens segundo uma temática específica. A classe mantém atributos como nome, tipo, duração total, modo de reprodução (aleatório ou sequencial), proprietário e estado de visibilidade pública.
+
+O método addMusic() permite incluir novas músicas na playlist, atualizando automaticamente a duração total da coleção. A funcionalidade getCurrentMusic() devolve a música numa posição específica, facilitando a navegação pela playlist durante a reprodução. A classe implementa mecanismos para definir o acesso público ou privado à playlist através dos métodos setPublic() e isPublic().
+
+Para garantir a integridade dos dados, a classe sobrescreve os métodos equals() para estabelecer critérios de igualdade baseados em todos os atributos relevantes e clone() para permitir a duplicação segura de instâncias. A representação textual adequada é fornecida pelo método toString(), que apresenta um resumo formatado dos atributos da playlist, incluindo nome, músicas incluídas e duração total.
+\subsection{Utilizador}
+A classe User implementa as interfaces Serializable e Cloneable, representando os utilizadores do sistema SpotifUM com os seus dados pessoais e preferências musicais. A classe inclui atributos como nome, email, morada, identificador único, plano de subscrição, pontos acumulados, biblioteca de playlists e registos de reprodução.
+
+O sistema de pontos é gerido através do método reproduzirMusica(), que incrementa os pontos do utilizador consoante o plano de subscrição ativo quando uma música é reproduzida. A classe implementa um mecanismo de histórico de reproduções mediante os métodos addToReproducoesMusica() e addReproducoesPorTempo(), que registam as músicas ouvidas e o momento da reprodução, respetivamente.
+
+A funcionalidade tocarPlaylist() permite ao utilizador reproduzir as suas playlists, com comportamento adaptado ao tipo de plano de subscrição, incluindo reprodução aleatória para utilizadores gratuitos. O método isPremium() verifica se o utilizador possui um plano pago, ativando funcionalidades exclusivas. Para facilitar a gestão de playlists, o método addPlaylist() permite adicionar novas playlists à biblioteca do utilizador.
+
+O sistema de identificação é gerido através de um contador estático user\_counter, que é atualizado pelo método updateUserCounter() para garantir a unicidade dos identificadores. Para suportar operações de clonagem e comparação, a classe sobrescreve os métodos clone() e equals(), garantindo a consistência dos dados em operações de cópia e comparação.
+\subsection{Planos de subscrição}
+A interface PlanoSubs estabelece o contrato para os diferentes planos de subscrição disponíveis no sistema SpotifUM, definindo métodos para identificação do plano, cálculo de pontos por reprodução, verificação de permissões e determinação de bónus. Esta interface é implementada por três classes concretas que representam os níveis de serviço oferecidos aos utilizadores.
+
+A classe PlanoFree implementa o plano gratuito, oferecendo pontuação básica por reprodução ($5$ pontos), sem permissões para criar playlists personalizadas ou retroceder músicas em reprodução. A classe PlanoPremiumBase representa o nível intermédio de subscrição, concedendo $10$ pontos por reprodução, permitindo a criação de playlists e retrocesso de músicas, mas sem acesso à criação de playlists personalizadas.
+
+A classe PlanoPremiumTop implementa o plano premium de maior valor, calculando pontos de forma proporcional ($2,5\%$ dos pontos atuais do utilizador), permitindo todas as funcionalidades premium e concedendo 100 pontos de bónus na adesão.
+
+\subsection{Controlador}
+A classe Controller implementa a interface Serializable e atua como componente central de coordenação do sistema SpotifUM, gerindo coleções de utilizadores, músicas e álbuns através de estruturas de dados como mapas e listas. Esta classe oferece métodos para adicionar, recuperar e manipular os diversos elementos do sistema, servindo de ponte entre a interface do utilizador e os objetos de domínio.
+
+Para a gestão de utilizadores, a classe disponibiliza métodos como addUser(), getUserById() e getUsersList(), facilitando o acesso e manipulação dos perfis. O método updateUserCounter() sincroniza o contador global de IDs de utilizadores, garantindo a unicidade dos identificadores. Para a gestão de músicas e álbuns, os métodos addMusic(), addAlbuns() e getAlbum() permitem a manipulação destas entidades no sistema.
+
+A classe implementa funcionalidades de análise estatística através de métodos como musicaMaisOuvida(), verificaGeneroMaisOuvido(), mostListeningUser() e userMostPlaylist(), que extraem informações sobre o comportamento dos utilizadores e popularidade do conteúdo. O método listPublicPlaylist() devolve uma lista das playlists públicas disponíveis para os utilizadores do sistema.
+
+Para garantir a persistência e consistência dos dados, a classe sobrescreve os métodos equals() e hashCode(), estabelecendo critérios de comparação baseados nos conteúdos das coleções de utilizadores, músicas e álbuns. A estruturação modular desta classe facilita a extensão do sistema com novas funcionalidades, mantendo a organização e coesão do código.
+\subsection{Criador de Playlists}
+A classe \texttt{CriaPlaylists} atua como uma fábrica especializada na criação de diferentes tipos de playlists personalizadas no sistema SpotifUM. Esta classe utilitária oferece métodos estáticos que encapsulam a lógica de formação de playlists com características específicas, promovendo a reutilização de código e a padronização das coleções musicais.
+
+O método \texttt{criaPlaylistAlbum()} gera uma playlist baseada num álbum específico, preservando a sequência original das faixas. Para criação de coleções temáticas, o método \texttt{criaPlaylistGenero()} seleciona músicas de um género específico até atingir o tamanho desejado. A função \texttt{criaPlaylistFavoritos()} analisa o histórico de reproduções do utilizador para compilar as suas músicas mais ouvidas.
+\subsection{Interface de Texto}
+A classe TextUI implementa a interface de utilizador em modo texto para o sistema SpotifUM, servindo como ponto central para todas as interações. Esta classe mantém uma ligação permanente com o controlador principal do sistema e gere o estado do utilizador autenticado, coordenando toda a navegação entre os diversos menus e opções disponíveis.
+
+O método run() é o nucleo da inteface, que inicia o sistema apresentando um menu principal com três vias de acesso: o processo de registo para novos utilizadores, o sistema de autenticação para utilizadores existentes, e uma área dedicada às estatísticas globais da plataforma. Após autenticação bem-sucedida, o método userLogin() assume o controlo, disponibilizando um conjunto completo de funcionalidades, incluindo o player de reprodução musical, ferramentas para criação e gestão de playlists, visualização da biblioteca pessoal e gestão do plano de subscrição.
+
+A navegação entre os vários níveis de menus é garantida por um sistema inteligente que recorre à classe auxiliar Menu, responsável pela apresentação hierárquica de opções, verificação automática de pré-condições para cada operação, e ativação dos respetivos handlers.
+
+No capítulo analítico, a interface disponibiliza um conjunto de ferramentas estatísticas através de métodos como checkMostListenedMusic() que revela as músicas mais populares, checkUserMostPlaylists() que identifica os utilizadores mais ativos na criação de conteúdo, e checkMostListenedGenre() que traça um perfil dos géneros musicais preferidos pela comunidade.
+\subsection{Verificador de Conteúdo Explícito}
+A classe CheckExplicit implementa um sistema de filtragem de conteúdo para identificar letras de músicas com linguagem potencialmente ofensiva no SpotifUM. O mecanismo funciona através de um dicionário dinâmico de termos considerados explícitos, que é carregado e atualizado pelo método updateWords() a partir de um ficheiro de texto externo. Esta abordagem permite que a lista de palavras sensíveis seja modificada sem necessidade de alterar o código fonte.
+
+O núcleo do sistema reside no método verificaLetra(), que recebe como entrada o texto completo da música dividido em linhas ou versos. Este método realiza uma análise linguística comparando cada termo com o dicionário de palavras explícitas, aplicando algoritmos de correspondência textual. Quando detecta correspondências, marca automaticamente a música com a flag isExplicit, sinalizando conteúdo sensível.
+
+Esta implementação oferece três vantagens principais ao ecossistema SpotifUM. Primeiro, assegura uma classificação consistente do conteúdo musical, permitindo que o sistema aplique políticas de acesso diferenciadas conforme o tipo de subscrição do utilizador. Segundo, a arquitetura modular simplifica a manutenção e atualização do vocabulário sensível. Terceiro, o desacoplamento entre a lógica de análise e a base de termos permite adaptar facilmente o sistema a diferentes normas culturais ou requisitos legais.
+
+O design da solução incorpora boas práticas de engenharia de software, incluindo princípios de responsabilidade única e aberto/fechado. A classe atua como um serviço independente que pode ser integrado em vários pontos do sistema, desde o processo de upload de músicas até à verificação em tempo real durante a reprodução. A implementação atual utiliza comparação de strings básica, mas a arquitetura permite a futura integração de técnicas mais avançadas como processamento de linguagem natural ou aprendizado de máquina para análise contextual.
+
+%UNCOMMENT se necess�rio
+%De acordo com o ilustrado na Figura~\ref{fig:controller}
+%% Exemplo para inser��o de uma figura
+%\begin{figure}
+%\begin{center}
+%\includegraphics[scale=0.40]{figura.pdf} 
+%\end{center}
+%\caption{\label{fig:controller}Architecture of the unified QoS metric fuzzy controller.}
+%\end{figure} 
+
+% According to Table~\ref{tab:TabelaExemplo}...
+
+% % Exemplo de uma tabela com duas colunas
+% \begin{figure}
+% \centering
+% \begin{tabular}{|c|c|}\hline
+% (a) Delay and jiiter & (b) Delay and loss \\ \hline
+
+% (c) Delay and throughput & (d) Jitter and loss \\ \hline
+
+% (e) Jitter and throughput & (f) Loss and throughput \\ \hline
+% \end{tabular}
+% \caption{\label{tab:TabelaExemplo}Tabela exemplo.}
+% \end{figure}
+
+%\section{Simulation Scenario}
+\section{Diagrama}
+\subsection{Diagrama de Classes}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{b8bd4911-7b88-416d-89b5-a0dd0df5b961.png}
+    \caption{Diagrama de classes do sistema}
+    \label{fig:diagrama_classes}
+\end{figure}
+
+\section{Conclusão}
+Neste projeto, desenvolvemos um sistema funcional que simula uma plataforma de streaming musical, permitindo-nos aplicar e consolidar os princípios fundamentais da Programação Orientada a Objetos. O SpotifUM foi concebido como um laboratório prático onde implementamos conceitos como herança, polimorfismo, encapsulamento e interfaces, integrando-os de forma coerente na arquitetura das diversas classes que compõem o sistema.
+
+Ao longo do desenvolvimento, enfrentámos e superámos vários desafios técnicos. A implementação da persistência de dados entre sessões exigiu um cuidadoso desenho dos mecanismos de serialização. A gestão das relações entre entidades complexas - como utilizadores, playlists e conteúdos musicais - testou a nossa capacidade de modelar associações de forma eficiente. A simulação de reproduções musicais com temporização precisa revelou-se particularmente exigente em termos de sincronização. A implementação dos diferentes planos de subscrição, com a sua hierarquia de funcionalidades, colocou à prova a nossa compreensão do polimorfismo e da sobrescrita de métodos.
+
+Identificámos várias áreas com potencial de melhoria para versões futuras. A interface em modo texto, embora funcional, poderia beneficiar de uma transição para um ambiente gráfico mais intuitivo. Os algoritmos de recomendação, atualmente básicos, poderiam evoluir para sistemas mais inteligentes baseados em análise de padrões de escuta. A gestão de coleções musicais extensas sugere a necessidade de otimização das estruturas de dados subjacentes.
+
+Apesar destas limitações, o projeto SpotifUM proporcionou-nos uma experiência valiosa no desenvolvimento de sistemas complexos seguindo paradigmas de POO. A arquitetura modular que concebemos demonstrou a importância do planeamento cuidadoso em projetos de software, criando uma base sólida para futuras expansões e melhorias. Esta experiência preparou-nos adequadamente para desafios mais complexos no domínio do desenvolvimento de aplicações.
+%% ficheirodebibliografia.bib
+%\bibliography{ficheirodebibliografia}
+
+%ou inserir directamente os v�rios \bibitem prático
+
+
+\end{document}

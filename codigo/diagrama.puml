@@ -1,0 +1,286 @@
+@startuml SpotifUM
+
+' Classes
+class User implements Serializable, Cloneable {
+  -name: String
+  -email: String
+  -address: String
+  -user_id: int
+  -plano: PlanoSubs
+  -pontos: int
+  -biblioteca: List<Playlist>
+  -reproducoesPorMusica: Map<Music,Integer>
+  -reproducoesPorTempo: Map<LocalDateTime,Integer>
+  -static user_counter: int
+  +User(name: String, email: String, address: String)
+  +User(name: String, email: String, address: String, plano: PlanoSubs)
+  +reproduzirMusica(musica: Music): void
+  +tocarPlayslist(playlist: Playlist, next_music: int): void
+  +addPlaylist(playlist: Playlist): void
+  +addToReproducoesMusica(music: Music): void
+  +addReproducoesPorTempo(hora: LocalDateTime, numReproducoes: int): void
+  +isPremium(): boolean
+  +clone(): User
+  +equals(Object o): boolean
+  +getters/setters(): void
+  +static updateUserCounter(count: int): void
+}
+
+interface PlanoSubs extends Serializable {
+  +getNomePlano(): String
+  +calcularPontosReproducao(pontosAtuais: int): int
+  +permiteCriarPlaylist(): boolean
+  +permiteRetrocederMusica(): boolean
+  +permitePlaylistPersonalizadas(): boolean
+  +pontosBonusAdesao(): int
+}
+
+class PlanoFree implements PlanoSubs {
+  +getNomePlano(): String
+  +calcularPontosReproducao(pontosAtuais: int): int
+  +permiteCriarPlaylist(): boolean
+  +permiteRetrocederMusica(): boolean
+  +permitePlaylistPersonalizadas(): boolean
+  +pontosBonusAdesao(): int
+}
+
+class PlanoPremiumBase implements PlanoSubs {
+  +getNomePlano(): String
+  +calcularPontosReproducao(pontosAtuais: int): int
+  +permiteCriarPlaylist(): boolean
+  +permiteRetrocederMusica(): boolean
+  +permitePlaylistPersonalizadas(): boolean
+  +pontosBonusAdesao(): int
+}
+
+class PlanoPremiumTop implements PlanoSubs {
+  +getNomePlano(): String
+  +calcularPontosReproducao(pontosAtuais: int): int
+  +permiteCriarPlaylist(): boolean
+  +permiteRetrocederMusica(): boolean
+  +permitePlaylistPersonalizadas(): boolean
+  +pontosBonusAdesao(): int
+}
+
+class Music implements Serializable {
+  -name: String
+  -interpreter: String
+  -label: String
+  -lyrics: List<String>
+  -chords: List<String>
+  -genre: String
+  -seg: int
+  -played: int
+  -isExplict: boolean
+  +Music(name: String, interpreter: String, label: String, lyrics: List, chords: List, genre: String, seg: int, played: int, isExplicit: boolean)
+  +play(): void
+  +clone(): Music
+  +equals(Object o): boolean
+  +toString(): String
+  +getters/setters(): void
+}
+
+class MusicaMultimedia extends Music {
+  -url: String
+  +MusicaMultimedia(name: String, interpreter: String, label: String, lyrics: String[], chords: String[], genre: String, seg: int, isExplicit: boolean, url: String, played: int)
+  +MusicaMultimedia(MusicaMultimedia m)
+  +getUrl(): String
+  +setUrl(url: String): void
+  +equals(Object o): boolean
+  +toString(): String
+  +clone(): MusicaMultimedia
+}
+
+class Album implements Serializable {
+  -name: String
+  -artist: String
+  -year: int
+  -genre: String
+  -totalDuration: int
+  -musics: List<Music>
+  +Album(name: String, artist: String, year: int, genre: String, duration: int, music: Music)
+  +addMusic(music: Music): void
+  +removeMusic(music: Music): void
+  +getTotalDuration(): int
+  +toString(): String
+  +clone(): Album
+  +getters/setters(): void
+}
+
+class Playlist implements Serializable {
+  -name: String
+  -musics: List<Music>
+  -type: String
+  -totalDuration: int
+  -randomPlay: boolean
+  -ownerName: String
+  -isPublic: boolean
+  +Playlist(name: String, type: String, owner: String)
+  +Playlist(name: String, type: String, owner: String, musics: List<Music>, isPublic: boolean)
+  +Playlist(namePlaylist: String, musics: List<Music>, tipoPlaylist: String, b: boolean, ownerName: String, duracao: int, isPublic: boolean)
+  +addMusic(music: Music): void
+  +getCurrentMusic(currentIndex: int): Music
+  +updateDuration(): void
+  +equals(Object o): boolean
+  +toString(): String
+  +clone(): Playlist
+  +isPublic(): boolean
+  +setPublic(isPublic: boolean): void
+  +getters/setters(): void
+}
+
+class Controller implements Serializable {
+  -users: Map<Integer,User>
+  -musics: List<Music>
+  -albuns: Map<Pair<String,String>,Album>
+  +Controller()
+  +Controller(users: HashMap<Integer,User>, musics: List<Music>)
+  +Controller(c: Controller)
+  +addUser(user: User): void
+  +addMusic(music: Music): void
+  +getUsersList(): List<User>
+  +getUserById(userId: int): User
+  +max_user_id(): int
+  +updateUserCounter(): void
+  +addAlbuns(album: Album): void
+  +addMusicToAlbuns(album: Album, music: Music): void
+  +listAlbuns(): void
+  +musicaMaisOuvida(): Music
+  +getAlbum(name: String, artist: String): Album
+  +mostListeningUser(): User
+  +mostListeningUserPeriod(start: int, end: int): User
+  +verificaGeneroMaisOuvido(): String
+  +verificaMusicaMaisOuvida(): String
+  +verificarNumeroPlaylistsPublicas(): int
+  +userMostPlaylist(): User
+  +mostPoints(): User
+  +listPublicPlaylist(): List<Playlist>
+  +equals(Object o): boolean
+  +hashCode(): int
+  +getters/setters(): void
+}
+
+class CriaPlaylists {
+  +static criaPlaylistAlbum(album: Album, controller: Controller, isPublic: boolean): Playlist
+  +static criaPlaylistGenero(genero: String, controller: Controller, tamanho: int, user: User, isPublic: boolean, name: String): Playlist
+  +static createPlaylistFavoristos(user: User, controller: Controller, name: String, tamanho: int, isPublic: boolean): Playlist
+  +static criaPlaylistRandom(user: User, controller: Controller, name: String, tamanho: int, isPublic: boolean): Playlist
+  +static createPlaylistExplicit(user: User, controller: Controller, namePlaylist: String, tamanho: int, isPublic: boolean): Playlist
+  +static criaPlaylistTime(controller: Controller, user: User, namePlaylist: String, sizePlaylist: int, isPublic: boolean): Playlist
+}
+
+class TextUI {
+  -controller: Controller
+  -scanner: Scanner
+  -user_id: int
+  +TextUI()
+  +run(controller: Controller): Controller
+  +createUser(): void
+  +userLogin(): void
+  +playMasic(): void
+  +createAlbum(): void
+  +add_music(interprete: String, prod: String, genre: String, album: Album): void
+  +criaPlaylist(): void
+  +checkStats(): void
+  +createAlbumPlaylist(): void
+  +CreatePlaylistGenre(): void
+  +createPlaylistFavourite(): void
+  +createExplicitPlaylist(): void
+  +createUnhingedPlaylist(): void
+  +createRandomPlaylist(): void
+  +criaPlaylistMaxTime(): void
+  +playPlaylist(): void
+  +playTypeRep(playlistEscolhida: Playlist, b: boolean): void
+  +seeLibrary(): void
+  +updatePlano(): void
+  +checkUserInfo(): void
+}
+
+class Menu {
+  -opcoes: List<String>
+  -disponivel: List<PreCondition>
+  -handlers: List<Handler>
+  +Menu(opcoes: String[])
+  +run(): void
+  +setPreCondition(i: int, b: PreCondition): void
+  +setHandler(i: int, h: Handler): void
+  -show(): void
+  -readOption(): int
+  +interface Handler { void execute(); }
+  +interface PreCondition { boolean validate(); }
+}
+
+class CheckExplicit {
+  +static verificaLetra(letra: List<String>): boolean
+  +static updateWords(): void
+}
+
+class DataGenerator {
+  +static main(controller: Controller): void
+  -static generateRandomName(): String
+  -static generateRandomEmail(name: String): String
+  -static generateRandomAddress(): String
+  -static generateRandomArtist(): String
+  -static generateRandomAlbumName(): String
+  -static generateRandomMusicName(): String
+  -static generateRandomLyrics(makeExplicit: boolean): List<String>
+}
+
+class SalvarData {
+  +static FILE_PATH: String
+  +static SaveData(controller: Controller): void
+  +static LoadData(): Controller
+}
+
+class Pair<K1,K2> {
+  -first: K1
+  -second: K2
+  +Pair(first: K1, second: K2)
+  +getFirst(): K1
+  +getSecond(): K2
+  +equals(Object o): boolean
+  +hashCode(): int
+}
+
+class Main {
+  +static main(args: String[]): void
+}
+
+' Relationships
+User "1" -- "1" PlanoSubs : has >
+PlanoSubs <|.. PlanoFree : implements
+PlanoSubs <|.. PlanoPremiumBase : implements
+PlanoSubs <|.. PlanoPremiumTop : implements
+Music <|-- MusicaMultimedia : extends
+Album o-- "*" Music : contains >
+Playlist o-- "*" Music : contains >
+User "1" o-- "*" Playlist : has >
+Controller o-- "*" User : manages >
+Controller o-- "*" Music : manages >
+Controller o-- "*" Album : manages >
+Main --> Controller : uses >
+Main --> SalvarData : uses >
+Main --> TextUI : uses >
+Main --> DataGenerator : uses >
+TextUI --> Controller : uses >
+TextUI --> Menu : uses >
+TextUI --> User : manages >
+TextUI --> Music : manages >
+TextUI --> Album : manages >
+TextUI --> Playlist : manages >
+TextUI --> CriaPlaylists : uses >
+CriaPlaylists ..> Playlist : creates >
+CriaPlaylists --> Controller : uses >
+SalvarData ..> Controller : saves/loads >
+Controller -- Pair : uses >
+CheckExplicit ..> Music : validates >
+DataGenerator --> Controller : populates >
+DataGenerator --> User : creates >
+DataGenerator --> Music : creates >
+DataGenerator --> Album : creates >
+DataGenerator --> Playlist : creates >
+DataGenerator --> PlanoFree : creates >
+DataGenerator --> PlanoPremiumBase : creates >
+DataGenerator --> PlanoPremiumTop : creates >
+
+@enduml
